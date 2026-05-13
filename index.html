@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pasito · Benefits Hub</title>
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #07111F;
+            --surface: #0D1E30;
+            --surface2: #1C2F40;
+            --border: rgba(255,255,255,.08);
+            --text: #EEF4FF;
+            --muted: rgba(238,244,255,.45);
+            --teal: #00A99D;
+            --teal-lt: #5DDDD7;
+            --gold: #F5A623;
+            --coral: #FF6B6B;
+            --purple: #8B5CF6;
+            --green: #22C55E;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html, body {
+            height: 100%;
+            overflow-x: hidden;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background-image: 
+                radial-gradient(circle at 20% 50%, rgba(139,92,246,.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(0,169,157,.1) 0%, transparent 50%);
+            background-attachment: fixed;
+        }
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: linear-gradient(180deg, rgba(7,17,31,.95) 0%, rgba(7,17,31,.85) 100%);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+            padding: 24px 36px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            font-family: 'Syne', sans-serif;
+            font-weight: 800;
+            font-size: 24px;
+            background: linear-gradient(135deg, var(--teal), var(--teal-lt));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -0.3px;
+        }
+
+        main {
+            flex: 1;
+            padding: 60px 36px;
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .hero {
+            text-align: center;
+            margin-bottom: 80px;
+        }
+
+        .hero h1 {
+            font-family: 'Syne', sans-serif;
+            font-size: 48px;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--text), var(--teal-lt));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1.1;
+            margin-bottom: 16px;
+        }
+
+        .hero p {
+            font-size: 16px;
+            color: var(--muted);
+            line-height: 1.6;
+            max-width: 520px;
+            margin: 0 auto 24px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 24px;
+            margin-bottom: 40px;
+        }
+
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 32px 28px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.1);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse at 30% 0%, var(--glow) 0%, transparent 65%);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .card:hover {
+            border-color: var(--card-color);
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5), 0 0 0 1px var(--card-color);
+        }
+
+        .card:hover::before {
+            opacity: 1;
+        }
+
+        .card[data-type="quiz"] {
+            --card-color: var(--purple);
+            --glow: rgba(139, 92, 246, 0.25);
+        }
+
+        .card[data-type="editor"] {
+            --card-color: var(--teal);
+            --glow: rgba(0, 169, 157, 0.25);
+        }
+
+        .card-icon-wrap {
+            width: 60px;
+            height: 60px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            background: rgba(var(--card-rgb), 0.12);
+        }
+
+        .card[data-type="quiz"] .card-icon-wrap {
+            background: rgba(139, 92, 246, 0.12);
+        }
+
+        .card[data-type="editor"] .card-icon-wrap {
+            background: rgba(0, 169, 157, 0.12);
+        }
+
+        .card:hover .card-icon-wrap {
+            transform: scale(1.1) rotate(-4deg);
+        }
+
+        .card-title {
+            font-family: 'Syne', sans-serif;
+            font-weight: 700;
+            font-size: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .card-desc {
+            font-size: 14px;
+            color: var(--muted);
+            line-height: 1.6;
+            flex: 1;
+            position: relative;
+            z-index: 1;
+        }
+
+        .card-meta {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-top: 14px;
+            border-top: 1px solid var(--border);
+            font-size: 13px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .card-features {
+            color: var(--card-color);
+            font-weight: 600;
+        }
+
+        .cta-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 14px 32px;
+            border-radius: 14px;
+            font-size: 15px;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: inherit;
+        }
+
+        .cta-primary {
+            background: linear-gradient(135deg, var(--purple), #8B83FF);
+            color: white;
+            box-shadow: 0 4px 20px rgba(139, 92, 246, 0.35);
+        }
+
+        .cta-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 28px rgba(139, 92, 246, 0.45);
+        }
+
+        .features-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 16px;
+            margin: 40px 0;
+        }
+
+        .feature {
+            background: rgba(139, 92, 246, 0.08);
+            border: 1px solid rgba(139, 92, 246, 0.2);
+            border-radius: 12px;
+            padding: 20px;
+            display: flex;
+            gap: 12px;
+        }
+
+        .feature-icon {
+            font-size: 24px;
+            flex-shrink: 0;
+        }
+
+        .feature-text h3 {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 4px;
+            color: var(--text);
+        }
+
+        .feature-text p {
+            font-size: 12px;
+            color: var(--muted);
+            line-height: 1.5;
+            margin: 0;
+        }
+
+        footer {
+            border-top: 1px solid var(--border);
+            padding: 28px 36px;
+            text-align: center;
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        @media (max-width: 768px) {
+            header {
+                padding: 16px 20px;
+            }
+
+            main {
+                padding: 40px 20px;
+            }
+
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            .grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">⊙ pasito</div>
+        <div style="flex: 1;"></div>
+        <a href="#" style="color: var(--text); text-decoration: none; font-size: 13px; display: flex; align-items: center; gap: 8px;">
+            GitHub ↗
+        </a>
+    </header>
+
+    <main>
+        <div class="hero">
+            <h1>Benefits Made Simple</h1>
+            <p>Master your employee benefits through interactive learning and personalized microsite management. Learn, earn XP, and make smarter decisions.</p>
+        </div>
+
+        <div class="grid">
+            <!-- Quiz Game Card -->
+            <a href="benefits_quiz_game.html" class="card" data-type="quiz">
+                <div class="card-icon-wrap">🎮</div>
+                <div class="card-title">BenefitsIQ Quiz Arena</div>
+                <div class="card-desc">Gamified learning experience. Test your knowledge on HSA, 401(k), health plans and more. Earn XP, unlock badges, climb the leaderboard.</div>
+                <div class="card-meta">
+                    <span>HSA · 401(k) · Health Plans</span>
+                    <span class="card-features">⚡ Earn XP</span>
+                </div>
+            </a>
+
+            <!-- Microsite Editor Card -->
+            <a href="Benefits%20Microsite%20Editor%20(4).html" class="card" data-type="editor">
+                <div class="card-icon-wrap">🎨</div>
+                <div class="card-title">Benefits Microsite Editor</div>
+                <div class="card-desc">Create branded employee benefits pages. Customize hero banners, benefit tiles, total rewards statements, wellness programs, and learning content.</div>
+                <div class="card-meta">
+                    <span>Live Editing · Multi-Language</span>
+                    <span class="card-features">✨ 5 Brands</span>
+                </div>
+            </a>
+        </div>
+
+        <div class="features-list">
+            <div class="feature">
+                <div class="feature-icon">⚡</div>
+                <div class="feature-text">
+                    <h3>Learn & Earn</h3>
+                    <p>Gamified lessons with real-time XP rewards and streak tracking.</p>
+                </div>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">🎨</div>
+                <div class="feature-text">
+                    <h3>Brand Customization</h3>
+                    <p>White-label microsite editor with multiple brand templates.</p>
+                </div>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">🌍</div>
+                <div class="feature-text">
+                    <h3>Multi-Language</h3>
+                    <p>Support for 5+ languages with real-time content translation.</p>
+                </div>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">📊</div>
+                <div class="feature-text">
+                    <h3>Analytics Ready</h3>
+                    <p>Track user engagement, quiz performance, and learning progress.</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div style="margin-bottom: 8px;">Powered by <strong style="color: var(--text);">⊙ pasito</strong></div>
+        <div>© 2026 Denver Offsite Project. All rights reserved.</div>
+    </footer>
+</body>
+</html>
